@@ -1,0 +1,27 @@
+[project]
+name = "llm-lab"
+version = "0.1.0"
+description = "LLM 模型能力測試專案 — 透過 Ollama API 執行 12 種情境測試"
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.32",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "python-dotenv>=1.1",
+    "rich>=13.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-mock>=3.14",
+    "ruff>=0.9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+markers = ["integration: 需要 Ollama 服務的整合測試"]
+
+[tool.ruff]
+line-length = 100
